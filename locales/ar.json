@@ -1,0 +1,35 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "الانتقال إلى المحتوى",
+      "close_modal": "إغلاق (esc)"
+    }
+  },
+  "sections": {
+    "header": {
+      "menu": "القائمة",
+      "search": "بحث",
+      "account": "حسابي",
+      "cart": "السلة"
+    },
+    "footer": {
+      "newsletter_title": "اشترك في نشرتنا البريدية",
+      "copyright": "حقوق النشر © {{ year }} {{ shop_name }}."
+    },
+    "contact": {
+      "title": "اتصل بنا",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "message": "الرسالة",
+      "submit": "إرسال الرسالة"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "أضف إلى السلة",
+      "sold_out": "نفذت الكمية",
+      "unavailable": "غير متاح",
+      "price": "السعر"
+    }
+  }
+}

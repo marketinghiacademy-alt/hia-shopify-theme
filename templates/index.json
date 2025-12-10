@@ -1,0 +1,48 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "heading": "Higher Innovation Academy",
+        "text": "<p>Your gateway to professional excellence and certified training.</p>",
+        "button_label_1": "View Courses",
+        "button_link_1": "shopify:\/\/collections\/all"
+      }
+    },
+    "features": {
+      "type": "features-grid",
+      "settings": {
+        "title": "Why Choose HIA?",
+        "columns": "4"
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "title": "Expert Trainers",
+            "text": "Learn from industry leaders with years of experience."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "title": "Certified Courses",
+            "text": "Gain recognized certifications to boost your career."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "title": "Flexible Learning",
+            "text": "Online and offline options to suit your schedule."
+          }
+        }
+      },
+      "block_order": ["feature_1", "feature_2", "feature_3"]
+    }
+  },
+  "order": [
+    "hero",
+    "features"
+  ]
+}

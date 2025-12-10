@@ -1,0 +1,130 @@
+<footer class="site-footer section bg-light">
+  <div class="container">
+    <div class="grid">
+      {% for block in section.blocks %}
+        <div class="col-span-3 footer-col">
+          {% case block.type %}
+            {% when 'text' %}
+              <h3>{{ block.settings.heading }}</h3>
+              <div class="rte">{{ block.settings.text }}</div>
+            
+            {% when 'menu' %}
+              <h3>{{ block.settings.heading }}</h3>
+              <ul class="footer-menu">
+                {% for link in block.settings.menu.links %}
+                  <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {% endfor %}
+              </ul>
+              
+            {% when 'newsletter' %}
+              <h3>{{ block.settings.heading }}</h3>
+              <p>{{ block.settings.text }}</p>
+              {% form 'customer' %}
+                <div class="newsletter-form">
+                  <input type="email" name="contact[email]" placeholder="Email address" required>
+                  <button type="submit" class="btn btn-primary">Subscribe</button>
+                </div>
+              {% endform %}
+          {% endcase %}
+        </div>
+      {% endfor %}
+    </div>
+    
+    <div class="footer-bottom text-center mt-8 pt-8 border-t">
+      <p>&copy; {{ 'now' | date: "%Y" }} {{ shop.name }}. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .footer-menu li {
+    margin-bottom: 10px;
+  }
+  
+  .newsletter-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+  }
+  
+  .newsletter-form input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+  }
+  
+  .border-t {
+    border-top: 1px solid var(--color-border);
+  }
+  
+  .mt-8 { margin-top: 2rem; }
+  .pt-8 { padding-top: 2rem; }
+</style>
+
+{% schema %}
+{
+  "name": "Footer",
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Text Block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "About Us"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "menu",
+      "name": "Menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Quick Links"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu",
+          "default": "footer"
+        }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Newsletter",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Newsletter"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Subscribe to get the latest updates."
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

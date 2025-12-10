@@ -1,0 +1,137 @@
+<header class="site-header">
+  <div class="container">
+    <div class="header-wrapper">
+      <!-- Logo -->
+      <div class="header-logo">
+        <a href="{{ routes.root_url }}">
+          {% if section.settings.logo != blank %}
+            <img src="{{ section.settings.logo | image_url: width: section.settings.logo_width }}" 
+                 alt="{{ shop.name }}"
+                 width="{{ section.settings.logo_width }}"
+                 height="{{ section.settings.logo_width | divided_by: section.settings.logo.aspect_ratio | ceil }}">
+          {% else %}
+            <span class="h3">{{ shop.name }}</span>
+          {% endif %}
+        </a>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="header-nav">
+        <ul class="nav-list">
+          {% for link in section.settings.menu.links %}
+            <li class="nav-item">
+              <a href="{{ link.url }}" class="nav-link {% if link.active %}active{% endif %}">
+                {{ link.title }}
+              </a>
+              {% if link.links != blank %}
+                <ul class="dropdown-menu">
+                  {% for childlink in link.links %}
+                    <li><a href="{{ childlink.url }}">{{ childlink.title }}</a></li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+
+      <!-- Actions -->
+      <div class="header-actions">
+        {% if section.settings.show_search %}
+          <a href="{{ routes.search_url }}" class="action-link">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </a>
+        {% endif %}
+        
+        {% if shop.customer_accounts_enabled %}
+          <a href="{{ routes.account_url }}" class="btn btn-outline btn-sm">
+            {{ 'sections.header.account' | t }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    padding: 20px 0;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  
+  .header-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .nav-list {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 30px;
+  }
+  
+  .nav-link {
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--color-primary);
+    text-transform: uppercase;
+  }
+  
+  .nav-link:hover {
+    color: var(--color-secondary);
+  }
+  
+  .btn-sm {
+    padding: 8px 20px;
+    font-size: 14px;
+  }
+  
+  @media (max-width: 990px) {
+    .header-nav { display: none; } /* Mobile menu would go here */
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 50,
+      "max": 300,
+      "step": 10,
+      "default": 150,
+      "unit": "px",
+      "label": "Logo width"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "main-menu",
+      "label": "Menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "default": true,
+      "label": "Show search"
+    }
+  ]
+}
+{% endschema %}
